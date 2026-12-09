@@ -1,8 +1,14 @@
 from datetime import datetime
 from typing import Literal
 
-from langchain_community.tools import DuckDuckGoSearchResults, OpenWeatherMapQueryRun
+#from langchain_community.tools import DuckDuckGoSearchResults, OpenWeatherMapQueryRun
+#from langchain_community.utilities import OpenWeatherMapAPIWrapper
+
+import httpx
+from langchain_community.tools import OpenWeatherMapQueryRun
 from langchain_community.utilities import OpenWeatherMapAPIWrapper
+from langchain_core.tools import tool
+
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig, RunnableLambda, RunnableSerializable
@@ -25,7 +31,44 @@ class AgentState(MessagesState, total=False):
     remaining_steps: RemainingSteps
 
 
-web_search = DuckDuckGoSearchResults(name="WebSearch")
+#web_search = DuckDuckGoSearchResults(name="WebSearch")
+@tool("WebSearch")
+async def web_search(query: str) -> str:
+    """Search the web with Google (via SerpApi). Input should be a search query.
+    Returns an answer box (if any) and the top results with title, link and snippet."""
+    if not settings.SERPAPI_API_KEY:
+        return "Error: SERPAPI_API_KEY is not configured."
+
+    params = {
+        "engine": "google",
+        "q": query,
+        "hl": "zh-cn",
+        "api_key": settings.SERPAPI_API_KEY.get_secret_value(),
+    }
+    async with httpx.AsyncClient(timeout=20) as client:
+        resp = await client.get("https://serpapi.com/search.json", params=params)
+        resp.raise_for_status()
+        data = resp.json()
+
+    if "error" in data:
+        return f"Error: {data['error']}"
+
+    parts: list[str] = []
+
+    # Google 的答案框（问天气、汇率等时常有，信息最直接）
+    answer_box = data.get("answer_box") or {}
+    keys = ["answer", "snippet", "location", "date", "weather",
+            "temperature", "unit", "precipitation", "humidity", "wind"]
+    ab_text = ", ".join(f"{k}: {answer_box[k]}" for k in keys if answer_box.get(k))
+    if ab_text:
+        parts.append(f"[Answer box] {ab_text}")
+
+    # 普通搜索结果，保留链接供模型引用
+    for i, r in enumerate(data.get("organic_results", [])[:5], 1):
+        parts.append(f"[{i}] {r.get('title', '')}\n{r.get('link', '')}\n{r.get('snippet', '')}")
+
+    return "\n\n".join(parts) if parts else "No results found."
+
 tools = [web_search, calculator]
 
 # Add weather tool if API key is set
@@ -107,7 +150,8 @@ async def block_unsafe_content(state: AgentState, config: RunnableConfig) -> Age
 # Define the graph
 agent = StateGraph(AgentState)
 agent.add_node("model", acall_model)
-agent.add_node("tools", ToolNode(tools))
+#agent.add_node("tools", ToolNode(tools))
+agent.add_node("tools", ToolNode(tools, handle_tool_errors=True))  # 工具异常转成 ToolMessage 交给模型
 agent.add_node("guard_input", safeguard_input)
 agent.add_node("block_unsafe_content", block_unsafe_content)
 agent.set_entry_point("guard_input")

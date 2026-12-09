@@ -102,6 +102,7 @@ class Settings(BaseSettings):
     COMPATIBLE_BASE_URL: str | None = None
 
     OPENWEATHERMAP_API_KEY: SecretStr | None = None
+    SERPAPI_API_KEY: SecretStr | None = None
 
     # MCP Configuration
     GITHUB_PAT: SecretStr | None = None
