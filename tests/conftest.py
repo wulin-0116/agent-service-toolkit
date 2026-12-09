@@ -22,8 +22,14 @@ def pytest_collection_modifyitems(config, items):
                 item.add_marker(skip_docker)
 
 
+_WINDOWS_ESSENTIAL_VARS = (
+    "USERPROFILE", "HOMEDRIVE", "HOMEPATH",
+    "SYSTEMROOT", "TEMP", "TMP", "APPDATA", "LOCALAPPDATA",
+)
+
 @pytest.fixture
 def mock_env():
     """Fixture to ensure environment is clean for each test."""
-    with patch.dict(os.environ, {}, clear=True):
+    keep = {k: os.environ[k] for k in _WINDOWS_ESSENTIAL_VARS if k in os.environ}
+    with patch.dict(os.environ, keep , clear=True):
         yield
