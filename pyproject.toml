@@ -16,6 +16,7 @@ classifiers = [
 requires-python = ">=3.12,<3.15"
 
 dependencies = [
+    "intentgate>=0.2.0",
     "aiosqlite >=0.22.1",
     "docx2txt ~=0.8",
     "duckduckgo-search>=8.1.1",
@@ -68,6 +69,9 @@ rag = ["langchain-chroma ~=1.1.0"]
 # Policy and override procedure: .claude/skills/dependency-refresh/SKILL.md
 [tool.uv]
 exclude-newer = "14 days"
+
+[tool.uv.sources]
+intentgate = { path = "D:/claude/agent/intentgate", editable = true }
 
 [tool.uv.exclude-newer-package]
 certifi = "0 days"  # emSign CA removal (eMudhra incident); remove once >14 days old

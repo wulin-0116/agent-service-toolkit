@@ -75,6 +75,7 @@ dependencies = [
     { name = "duckduckgo-search" },
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "intentgate" },
     { name = "jiter" },
     { name = "langchain" },
     { name = "langchain-anthropic" },
@@ -145,6 +146,7 @@ requires-dist = [
     { name = "duckduckgo-search", specifier = ">=8.1.1" },
     { name = "fastapi", specifier = "~=0.143.5" },
     { name = "httpx", specifier = "~=0.28.1" },
+    { name = "intentgate", editable = "D:/claude/agent/intentgate" },
     { name = "jiter", specifier = "~=0.17.0" },
     { name = "langchain", specifier = "~=1.4.6" },
     { name = "langchain-anthropic", specifier = "~=1.7.6" },
@@ -1854,6 +1856,24 @@ sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2f
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
 ]
+
+[[package]]
+name = "intentgate"
+version = "0.2.0"
+source = { editable = "D:/claude/agent/intentgate" }
+
+[package.metadata]
+requires-dist = [
+    { name = "agentdojo", marker = "extra == 'agentdojo'", specifier = "==0.1.35" },
+    { name = "matplotlib", marker = "extra == 'agentdojo'", specifier = ">=3.8" },
+    { name = "openai", marker = "extra == 'agentdojo'", specifier = ">=1.59.7" },
+    { name = "openai", marker = "extra == 'openai'", specifier = ">=1.59.7" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
+    { name = "python-dotenv", marker = "extra == 'agentdojo'", specifier = ">=1.0.1" },
+    { name = "python-dotenv", marker = "extra == 'openai'", specifier = ">=1.0.1" },
+    { name = "tenacity", marker = "extra == 'agentdojo'", specifier = ">=8.2.3" },
+]
+provides-extras = ["openai", "agentdojo", "dev"]
 
 [[package]]
 name = "itsdangerous"

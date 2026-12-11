@@ -44,6 +44,7 @@ from schema import (
     UserThreadsInput,
 )
 from service.agui import router as agui_router
+from service.interrupts import interrupt_to_message
 from service.threads import list_user_threads
 from service.utils import (
     convert_message_content_to_string,
@@ -225,7 +226,7 @@ async def invoke(user_input: UserInput, agent_id: str = DEFAULT_AGENT) -> ChatMe
         if "__interrupt__" in response:
             # Return the value of the first interrupt as an AIMessage
             output = langchain_to_chat_message(
-                AIMessage(content=response["__interrupt__"][0].value)
+                interrupt_to_message(response["__interrupt__"][0].value)
             )
         elif response_type == "values":
             # Normal response, the agent completed successfully
@@ -274,7 +275,7 @@ async def message_generator(
                     if node == "__interrupt__":
                         interrupt: Interrupt
                         for interrupt in updates:
-                            new_messages.append(AIMessage(content=interrupt.value))
+                            new_messages.append(interrupt_to_message(interrupt.value))
                         continue
                     updates = updates or {}
                     update_messages = updates.get("messages", [])
