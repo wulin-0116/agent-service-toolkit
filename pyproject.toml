@@ -71,7 +71,7 @@ rag = ["langchain-chroma ~=1.1.0"]
 exclude-newer = "14 days"
 
 [tool.uv.sources]
-intentgate = { path = "D:/claude/agent/intentgate", editable = true }
+intentgate = { git = "https://github.com/wulin-0116/intentgate" }
 
 [tool.uv.exclude-newer-package]
 certifi = "0 days"  # emSign CA removal (eMudhra incident); remove once >14 days old

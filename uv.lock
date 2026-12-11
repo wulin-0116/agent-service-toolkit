@@ -146,7 +146,7 @@ requires-dist = [
     { name = "duckduckgo-search", specifier = ">=8.1.1" },
     { name = "fastapi", specifier = "~=0.143.5" },
     { name = "httpx", specifier = "~=0.28.1" },
-    { name = "intentgate", editable = "D:/claude/agent/intentgate" },
+    { name = "intentgate", git = "https://github.com/wulin-0116/intentgate" },
     { name = "jiter", specifier = "~=0.17.0" },
     { name = "langchain", specifier = "~=1.4.6" },
     { name = "langchain-anthropic", specifier = "~=1.7.6" },
@@ -1860,20 +1860,7 @@ wheels = [
 [[package]]
 name = "intentgate"
 version = "0.2.0"
-source = { editable = "D:/claude/agent/intentgate" }
-
-[package.metadata]
-requires-dist = [
-    { name = "agentdojo", marker = "extra == 'agentdojo'", specifier = "==0.1.35" },
-    { name = "matplotlib", marker = "extra == 'agentdojo'", specifier = ">=3.8" },
-    { name = "openai", marker = "extra == 'agentdojo'", specifier = ">=1.59.7" },
-    { name = "openai", marker = "extra == 'openai'", specifier = ">=1.59.7" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "python-dotenv", marker = "extra == 'agentdojo'", specifier = ">=1.0.1" },
-    { name = "python-dotenv", marker = "extra == 'openai'", specifier = ">=1.0.1" },
-    { name = "tenacity", marker = "extra == 'agentdojo'", specifier = ">=8.2.3" },
-]
-provides-extras = ["openai", "agentdojo", "dev"]
+source = { git = "https://github.com/wulin-0116/intentgate#89feeea8ab2e30d75b34bb5e3b934eb0e7b5a5c2" }
 
 [[package]]
 name = "itsdangerous"

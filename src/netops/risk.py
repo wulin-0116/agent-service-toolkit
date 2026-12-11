@@ -46,5 +46,14 @@ NETOPS_POLICY = Policy(
         "restart_gnb": ["gnb_id"],
         "switch_transport_path": ["link_id"],
         "send_notification": ["recipient"],
-    }
+    },
+    # 只放明确的动作词；“处理”“恢复”这类泛化说法交给裁判，否则“恢复业务”会让重启整站走快速通道
+    action_keywords={
+        "ack_alarm": ["确认", "ack"],
+        "create_ticket": ["工单", "开单", "派单", "ticket"],
+        "reset_cell": ["复位", "重置", "reset"],
+        "restart_gnb": ["重启", "restart", "reboot"],
+        "switch_transport_path": ["切换", "倒换", "备用路径", "switch"],
+        "send_notification": ["通知", "通报", "发给", "发送", "邮件", "notify", "email"],
+    },
 )

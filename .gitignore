@@ -196,3 +196,6 @@ smoke_live_app_failure.png
 
 # Claude Code agent worktrees (ephemeral, per-agent git checkouts)
 .claude/worktrees/
+
+# NetOps IntentGate audit log (runtime output)
+logs/

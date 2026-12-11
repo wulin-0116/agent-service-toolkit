@@ -11,6 +11,22 @@ This project offers a template for you to easily build and run your own agents u
 
 **[🎥 Watch a video walkthrough of the repo and app](https://www.youtube.com/watch?v=pdYVHw_YCNY)**
 
+## 本 fork 新增：NetOps 告警诊断助手
+
+在原模板之上新增的 `netops-assistant`（默认 agent）：5G 接入网 + 传输网仿真环境中的告警诊断与受控处置。
+工具调用按风险分级，写操作经 [IntentGate](https://github.com/wulin-0116/intentgate) 意图校验，高影响操作经 LangGraph `interrupt()` 人工审批。
+
+| 位置 | 内容 |
+|---|---|
+| `src/netops/` | 仿真网络、12 个领域工具、风险分级策略、审批图 |
+| `src/agents/netops_agent.py` | 接入模型、IntentGate 守卫和审计日志 |
+| `src/service/interrupts.py` | 结构化 interrupt 转前端消息（审批卡片） |
+| `benchmarks/netops/` | 端到端与守卫级评测，结果见其中的 README |
+| `tests/netops/` | 图的控制流测试（无需 API key） |
+
+**IntentGate 是独立仓库** [wulin-0116/intentgate](https://github.com/wulin-0116/intentgate)，以 git 依赖引入（见 `pyproject.toml` 的 `[tool.uv.sources]`），`uv sync` 时自动安装。
+修改 IntentGate 的流程：在 intentgate 仓库提交并推送 → 回到本仓库运行 `uv lock --upgrade-package intentgate` → 提交 `uv.lock`。
+
 ## Overview
 
 ### [Try the app!](https://agent-service-toolkit.streamlit.app/)
