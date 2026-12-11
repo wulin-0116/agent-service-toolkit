@@ -176,7 +176,7 @@ def wait_for_response(
 def open_settings(page: Page) -> None:
     """Open the Settings popover. It stays open across reruns, so open it once and
     do all settings interactions before dismissing it - re-clicking closes it."""
-    page.get_by_role("button", name="Settings").first.click()
+    page.get_by_role("button", name="设置").first.click()
     page.locator('[data-testid="stSelectbox"]').first.wait_for(state="visible", timeout=15_000)
 
 
@@ -219,7 +219,7 @@ def scenario_multi_turn_resume(browser: Browser, base_url: str) -> None:
     # Open the Share/resume dialog and read the shareable URL it builds. The
     # dialog frame appears before Streamlit streams in its markdown, so wait for
     # the code block's text rather than reading it the instant the dialog opens.
-    page.get_by_role("button", name="Share/resume chat").first.click()
+    page.get_by_role("button", name="分享或继续对话").first.click()
     dialog = page.locator('[role="dialog"]')
     dialog.wait_for(state="visible", timeout=15_000)
     code = dialog.locator('[data-testid="stCode"] code')
@@ -255,13 +255,13 @@ def scenario_settings_selectors(browser: Browser, base_url: str) -> None:
     page = open_app(browser, base_url)  # default agent, so ?agent= starts absent
     open_settings(page)
 
-    model = selectbox_value(page, "LLM to use")
+    model = selectbox_value(page, "语言模型")
     if not model:
         raise E2EError("LLM selectbox rendered without a selected model")
     log(f"model selectbox shows: {model!r}")
 
-    default_agent = selectbox_value(page, "Agent to use")
-    agents = page.locator('[data-testid="stSelectbox"]').filter(has_text="Agent to use")
+    default_agent = selectbox_value(page, "智能体")
+    agents = page.locator('[data-testid="stSelectbox"]').filter(has_text="智能体")
     agents.get_by_role("combobox").click()
     options = page.locator('[role="option"]')
     options.first.wait_for(state="visible", timeout=10_000)
@@ -274,7 +274,7 @@ def scenario_settings_selectors(browser: Browser, base_url: str) -> None:
     options.filter(has_text=target).first.click()
     page.wait_for_timeout(1_500)
 
-    if selectbox_value(page, "Agent to use") != target:
+    if selectbox_value(page, "智能体") != target:
         raise E2EError(f"agent selectbox did not switch to {target!r}")
     if query_param(page, "agent") != target:
         raise E2EError(f"?agent= URL param is {query_param(page, 'agent')!r}, expected {target!r}")
@@ -313,7 +313,7 @@ def scenario_streaming_toggle(browser: Browser, base_url: str) -> None:
     (ainvoke) path - a code path the default streaming run never exercises."""
     page = open_app(browser, base_url, agent=CHAT_AGENT)
     open_settings(page)
-    toggle = page.locator('[data-testid="stCheckbox"]').filter(has_text="Stream results")
+    toggle = page.locator('[data-testid="stCheckbox"]').filter(has_text="流式显示回复")
     toggle.wait_for(state="visible", timeout=10_000)
     toggle.click()  # default is on -> turn it off
     page.keyboard.press("Escape")  # dismiss the popover so the chat input is reachable
@@ -334,7 +334,7 @@ def scenario_new_chat(browser: Browser, base_url: str) -> None:
     wait_for_response(page, prompt, min_count=2)
     old_thread = query_param(page, "thread_id")
 
-    page.get_by_role("button", name="New Chat").first.click()
+    page.get_by_role("button", name="新建对话").first.click()
     page.locator(CHAT_INPUT).wait_for(state="visible", timeout=30_000)
 
     deadline = time.monotonic() + 15
@@ -362,7 +362,7 @@ def scenario_live_model(browser: Browser, base_url: str) -> None:
         raise E2EError("live_model needs a model - pass --model=<name> or set E2E_LIVE_MODEL")
     page = open_app(browser, base_url, agent=CHAT_AGENT)
     open_settings(page)
-    box = page.locator('[data-testid="stSelectbox"]').filter(has_text="LLM to use")
+    box = page.locator('[data-testid="stSelectbox"]').filter(has_text="语言模型")
     box.get_by_role("combobox").click()
     option = page.get_by_role("option", name=model, exact=True)
     if not option.count():

@@ -89,21 +89,21 @@ class VoiceManager:
         """
         # Defensive check (should not happen if called correctly)
         if not self.stt:
-            st.error("⚠️ Speech-to-text not configured.")
+            st.error("⚠️ 尚未配置语音识别。")
             return None
 
         # Show spinner while transcribing
-        with st.spinner("🎤 Transcribing audio..."):
+        with st.spinner("🎤 正在将语音转为文字…"):
             transcribed = self.stt.transcribe(audio)
 
         # Check if transcription succeeded
         if not transcribed:
-            st.error("⚠️ Transcription failed. Please try again or type your message.")
+            st.error("⚠️ 语音识别失败，请重新录音或输入文字。")
             return None
 
         return transcribed
 
-    def get_chat_input(self, placeholder: str = "Your message") -> str | None:
+    def get_chat_input(self, placeholder: str = "输入消息…") -> str | None:
         """Get chat input with optional voice transcription.
 
         Handles Streamlit UI including audio input widget and transcription
@@ -178,7 +178,7 @@ class VoiceManager:
             # Show placeholder while generating audio
             placeholder = container.empty()
             with placeholder:
-                st.caption("🎙️ Generating audio...")
+                st.caption("🎙️ 正在生成语音…")
 
             # Generate TTS audio
             audio = self.tts.generate(content)
@@ -192,4 +192,4 @@ class VoiceManager:
             if audio:
                 placeholder.audio(audio, format=self.tts.get_format())
             else:
-                placeholder.caption("🔇 Audio generation unavailable")
+                placeholder.caption("🔇 暂时无法生成语音")
