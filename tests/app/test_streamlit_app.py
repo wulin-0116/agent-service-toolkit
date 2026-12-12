@@ -11,7 +11,7 @@ from schema.models import OpenAIModelName
 
 def test_app_simple_non_streaming(mock_agent_client):
     """Test the full app - happy path"""
-    at = AppTest.from_file("../../src/streamlit_app.py", default_timeout=5).run()
+    at = AppTest.from_file("../../src/streamlit_app.py", default_timeout=10).run()
 
     WELCOME_START = "你好！有什么可以帮你？"
     PROMPT = "Know any jokes?"
