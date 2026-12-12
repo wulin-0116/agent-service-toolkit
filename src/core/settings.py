@@ -100,6 +100,8 @@ class Settings(BaseSettings):
     COMPATIBLE_MODEL: str | None = None
     COMPATIBLE_API_KEY: SecretStr | None = None
     COMPATIBLE_BASE_URL: str | None = None
+    # 自动路由（auto agent）分类器用的快模型名，走上面同一个 OpenAI 兼容接口；不设则用默认模型
+    ROUTER_MODEL: str | None = None
 
     OPENWEATHERMAP_API_KEY: SecretStr | None = None
     SERPAPI_API_KEY: SecretStr | None = None
