@@ -268,6 +268,11 @@ async def main() -> None:
 
     if len(messages) == 0:
         match agent_client.agent:
+            case "auto":
+                WELCOME = (
+                    "你好！我会把你的问题自动交给合适的助手：网络告警诊断、联网搜索或通用聊天。"
+                    "也可以在开头加 @netops / @research / @chat 直接指定。"
+                )
             case "chatbot":
                 WELCOME = "你好！我是聊天助手。想聊些什么？"
             case "interrupt-agent":
@@ -393,6 +398,7 @@ def _render_approval_card(data: dict) -> None:
         if col2.button("❌ 拒绝", key=f"reject_{key}", use_container_width=True):
             st.session_state.pending_resume = "reject"
             st.rerun()
+        st.caption("直接发送新问题会取消本次操作，并回答你的新问题。")
 
 
 async def draw_messages(
@@ -538,6 +544,15 @@ async def draw_messages(
                     st.session_state.last_message = st.chat_message("ai")
                 with st.session_state.last_message:
                     _render_approval_card(msg.custom_data)
+
+            case "custom" if msg.custom_data.get("kind") == "route":
+                if is_new:
+                    st.session_state.messages.append(msg)
+                if last_message_type != "ai":
+                    last_message_type = "ai"
+                    st.session_state.last_message = st.chat_message("ai")
+                with st.session_state.last_message:
+                    st.caption(f"↪ 已交给：{msg.custom_data.get('title', msg.custom_data.get('agent'))}")
 
             case "tool":
                 # NetOps 恢复后工具结果单独到达（审批→execute→model 循环的中间）

@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.pregel import Pregel
 
+from agents.auto_agent import auto_agent
 from agents.bg_task_agent.bg_task_agent import bg_task_agent
 from agents.chatbot import chatbot
 from agents.command_agent import command_agent
@@ -17,7 +18,7 @@ from agents.rag_assistant import rag_assistant
 from agents.research_assistant import research_assistant
 from schema import AgentInfo
 
-DEFAULT_AGENT = "netops-assistant"
+DEFAULT_AGENT = "auto"
 
 # Type alias to handle LangGraph's different agent patterns
 # - @entrypoint functions return Pregel
@@ -33,6 +34,10 @@ class Agent:
 
 
 agents: dict[str, Agent] = {
+    "auto": Agent(
+        description="Auto-router: sends each question to netops, research or chatbot.",
+        graph_like=auto_agent,
+    ),
     "netops-assistant": Agent(
         description="NOC assistant: 5G RAN alarm diagnosis with IntentGate + human approval.",
         graph_like=netops_assistant,

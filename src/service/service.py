@@ -251,6 +251,10 @@ async def message_generator(
     """
     agent: AgentGraph = get_agent(agent_id)
     kwargs, run_id = await _handle_input(user_input, agent, agent_id)
+    # Nodes whose root-level updates only repeat what their subgraph already streamed
+    hidden_nodes: set[str] = set(getattr(agent, "stream_hidden_nodes", ()))
+    # With subgraphs=True an interrupt is reported by the subgraph and again by each parent
+    seen_interrupts: set[str] = set()
 
     try:
         # Process streamed events from the graph and yield messages over the SSE stream.
@@ -260,9 +264,10 @@ async def message_generator(
             if not isinstance(stream_event, tuple):
                 continue
             # Handle different stream event structures based on subgraphs
+            namespace: tuple = ()
             if len(stream_event) == 3:
                 # With subgraphs=True: (node_path, stream_mode, event)
-                _, stream_mode, event = stream_event
+                namespace, stream_mode, event = stream_event
             else:
                 # Without subgraphs: (stream_mode, event)
                 stream_mode, event = stream_event
@@ -275,7 +280,12 @@ async def message_generator(
                     if node == "__interrupt__":
                         interrupt: Interrupt
                         for interrupt in updates:
+                            if interrupt.id in seen_interrupts:
+                                continue
+                            seen_interrupts.add(interrupt.id)
                             new_messages.append(interrupt_to_message(interrupt.value))
+                        continue
+                    if not namespace and node in hidden_nodes:
                         continue
                     updates = updates or {}
                     update_messages = updates.get("messages", [])
