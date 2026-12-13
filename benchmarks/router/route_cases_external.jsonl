@@ -1,0 +1,19 @@
+{"id": "ext-a01", "split": "test", "category": "single", "message": "最近想减肥，有什么方便快捷的方法吗", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "ext-a02", "split": "test", "category": "single", "message": "单人吃火锅，给我随机配一份单人份的菜谱", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "ext-a03", "split": "test", "category": "single", "message": "对于轮辋截面闪光对焊模拟你有什么建议", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "ext-a04", "split": "test", "category": "single", "message": "6系铝合金轮辋闪光焊焊接接头热处理方法对晶粒大小有什么影响", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "ext-a05", "split": "test", "category": "single", "message": "健身首先从哪个部位开始好呢", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "ext-a06", "split": "test", "category": "followup", "message": "为什么", "history": [["user", "健身首先从哪个部位开始好呢"], ["ai", "建议新手先从下肢和核心开始，比如深蹲、臀桥、平板支撑，再逐步加入胸背训练。"]], "last_route": "chatbot", "accept": ["chatbot"]}
+{"id": "ext-a07", "split": "test", "category": "single", "message": "我想邀请一位朋友和我一起，我该如何说服他，让他同意跟我一起", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "ext-a08", "split": "test", "category": "single", "message": "抽水机水管掉进了满的饮水桶里，不开盖的情况下，怎么方便取出来", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "ext-a09", "split": "test", "category": "single", "message": "天冷了，想吃水果，给我搭配一份方便储存不易坏水果清单", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "ext-a10", "split": "test", "category": "followup", "message": "为什么", "history": [["user", "天冷了，想吃水果，给我搭配一份方便储存不易坏水果清单"], ["ai", "推荐：苹果、橙子、柚子、猕猴桃（未熟）、梨、石榴，阴凉处可放一到两周。"]], "last_route": "chatbot", "accept": ["chatbot"]}
+{"id": "ext-a11", "split": "test", "category": "followup", "message": "我该怎么高情商的把这份清单发给朋友，并让他主动买了请我吃", "history": [["user", "天冷了，想吃水果，给我搭配一份方便储存不易坏水果清单"], ["ai", "推荐：苹果、橙子、柚子、猕猴桃（未熟）、梨、石榴，阴凉处可放一到两周。"], ["user", "为什么"], ["ai", "这些水果果皮厚、含水分适中、呼吸作用慢，低温下不易腐烂。"]], "last_route": "chatbot", "accept": ["chatbot"]}
+{"id": "ext-b01", "split": "test", "category": "single", "message": "我最近在玩原神，我该抽01达妮卡还是10达妮卡", "history": [], "last_route": null, "accept": ["research", "chatbot"]}
+{"id": "ext-b02", "split": "test", "category": "confuse", "message": "最近打游戏家里WiFi总是卡是什么原因", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "ext-b03", "split": "test", "category": "followup", "message": "我该怎么去处理变好一点呢", "history": [["user", "最近打游戏家里WiFi总是卡是什么原因"], ["ai", "常见原因：信号弱或穿墙、2.4G 频段干扰、路由器过热或老旧、宽带高峰期拥堵、后台下载占带宽。"]], "last_route": "chatbot", "accept": ["chatbot", "research"]}
+{"id": "ext-b04", "split": "test", "category": "confuse", "message": "我能查一下我现在电脑的网络状况吗", "history": [["user", "最近打游戏家里WiFi总是卡是什么原因"], ["ai", "常见原因：信号弱或穿墙、2.4G 频段干扰、路由器过热或老旧、宽带高峰期拥堵、后台下载占带宽。"], ["user", "我该怎么去处理变好一点呢"], ["ai", "可以换 5G 频段、把路由器放到开阔位置、重启路由器、游戏设备改用网线连接。"]], "last_route": "chatbot", "accept": ["chatbot", "clarify"]}
+{"id": "ext-b05", "split": "test", "category": "single", "message": "晚上吃什么有什么推荐吗", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "ext-b06", "split": "test", "category": "followup", "message": "我家在乡村可能有些食材不是很方便，怎么样简单健康吃一顿，最基础的菜什么的还有的", "history": [["user", "晚上吃什么有什么推荐吗"], ["ai", "可以试试番茄炒蛋配米饭、清炒时蔬、紫菜蛋花汤，简单又均衡。"]], "last_route": "chatbot", "accept": ["chatbot"]}
+{"id": "ext-b07", "split": "test", "category": "switch", "message": "最近网上显卡什么的怎么样了", "history": [["user", "晚上吃什么有什么推荐吗"], ["ai", "可以试试番茄炒蛋配米饭、清炒时蔬、紫菜蛋花汤，简单又均衡。"]], "last_route": "chatbot", "accept": ["research"]}
+{"id": "ext-b08", "split": "test", "category": "followup", "message": "还有没有什么比较轰动的新闻", "history": [["user", "最近网上显卡什么的怎么样了"], ["ai", "（联网搜索后）近期显卡价格整体平稳，新一代型号上市后上一代有小幅降价。"]], "last_route": "research", "accept": ["research"]}

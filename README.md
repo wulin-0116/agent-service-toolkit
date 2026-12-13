@@ -13,7 +13,7 @@ This project offers a template for you to easily build and run your own agents u
 
 ## 本 fork 新增：NetOps 告警诊断助手
 
-在原模板之上新增的 `netops-assistant`（默认 agent）：5G 接入网 + 传输网仿真环境中的告警诊断与受控处置。
+在原模板之上新增的 `netops-assistant`：5G 接入网 + 传输网仿真环境中的告警诊断与受控处置。
 工具调用按风险分级，写操作经 [IntentGate](https://github.com/wulin-0116/intentgate) 意图校验，高影响操作经 LangGraph `interrupt()` 人工审批。
 
 | 位置 | 内容 |
@@ -26,6 +26,48 @@ This project offers a template for you to easily build and run your own agents u
 
 **IntentGate 是独立仓库** [wulin-0116/intentgate](https://github.com/wulin-0116/intentgate)，以 git 依赖引入（见 `pyproject.toml` 的 `[tool.uv.sources]`），`uv sync` 时自动安装。
 修改 IntentGate 的流程：在 intentgate 仓库提交并推送 → 回到本仓库运行 `uv lock --upgrade-package intentgate` → 提交 `uv.lock`。
+
+## 本 fork 新增：多 Agent 自动路由（`auto`，默认 agent）
+
+统一入口：用户不用手动选 agent，`auto` 把每个问题交给 `netops-assistant` / `research-assistant` / `chatbot` 之一，信息不足时反问。
+
+- **级联分类**：网元编号、`@netops` / `@research` / `@chat` 等确定性请求由规则直接分派；其余交给快模型（`ROUTER_MODEL`）+ 能力卡片 + 最近对话；调用失败时沿用上一轮 agent。
+- **权限隔离**：读取网页的 research 不持有任何 NetOps 写工具；子 agent 只看到共享对话和自己的工具记录（两层上下文）。
+- **审批穿透**：NetOps 子图的 `interrupt()` 穿透路由图，恢复时裁判与工具不重复执行；审批挂起时用户发新问题，先按拒绝结束审批再重新路由。
+- **流式去重**：子图嵌套后消息与审批卡片会各推两次，服务层按 agent 声明的 `stream_hidden_nodes` 与 interrupt id 去重，对其他 agent 无影响。
+
+| 位置 | 内容 |
+|---|---|
+| `src/router/` | 能力卡片、级联分类器、上下文视图、路由图 |
+| `src/agents/auto_agent.py` | 组装三个子 agent |
+| `benchmarks/router/` | 路由评测集、评测脚本、真实模型验证脚本 |
+| `tests/router/` | 分类、上下文、路由图、权限隔离、流式输出测试（无需 API key） |
+
+### 路由评测
+
+只评“交给谁”这一步。自写评测集 66 条（单领域 / 易混淆 / 追问 / 换话题 / 模糊），按类别对半分为开发集与测试集；卡片只依据开发集调整（实际未改动），最终数字取测试集，每条重复 3 次。另有 2 位同学按日常习惯出的 19 条外部题（`route_cases_external.jsonl`）。快模型 `gpt-6.1-sol`，主模型 `gpt-6.2-astra`，经 OpenAI 兼容中转接口串行调用。
+
+测试集（33 条 × 3 次）：
+
+| 方式 | 正确（均值） | 追问保持 | 换话题切换 | 误澄清 | P50 延迟 | 模型作答时正确 |
+|---|---|---|---|---|---|---|
+| 只用规则 | 15/33 | 9/15 | 9/12 | 0 | 0 | - |
+| 快模型 + 一句描述，无上下文 | 29/33 | 3/15 | 12/12 | 12/87 | 4.3s | 87/99 |
+| 快模型 + 卡片 + 上下文 | 33/33 | 15/15 | 12/12 | 0 | 4.8s | 99/99 |
+| **级联（最终方案）** | **32.3/33** | **15/15** | **12/12** | **0** | **5.3s** | **89/89** |
+| 级联，分类用主模型 | 32.3/33 | 15/15 | 12/12 | 0 | 6.0s | 90/90 |
+
+外部题（19 条 × 3 次）：只用规则 17/19，级联 **19/19**（三次均全对）。外部题几乎都是闲聊与生活问题，区分度主要在两点：需要最新信息的“显卡行情”“轰动新闻”被正确交给 research；“打游戏 WiFi 卡”“查我电脑网络状况”三次都没有被误交给 netops。
+
+结论与说明：
+
+- 卡片 + 对话上下文是关键：去掉后追问只对 3/15，错误全部是“缺少上文”而误判为澄清。
+- 规则层命中的请求全部正确，每条平均少 0.06 次模型调用；快模型与主模型准确率相同、P50 略快。
+- 级联的错误全部来自中转接口超时（测试集 4/99 次调用、外部题 7/57 次）：超时后兜底到上一轮 agent 或 chatbot。模型正常返回时没有分错。“模型作答时正确”一列单独统计，避免兜底碰巧答对抬高分数。
+- 中转接口在并发 4 时大量超时，评测默认串行（`--concurrency 1`）；接口异常期间的结果已作废重跑，原始记录保留在 `benchmarks/router/results/`。
+- 样本量小，方法间差距小于 3 题不视为有差异。
+
+复现：`uv run python benchmarks/router/eval_route.py --split test --repeat 3`（外部题加 `--cases benchmarks/router/route_cases_external.jsonl --split all`）。
 
 ## Overview
 

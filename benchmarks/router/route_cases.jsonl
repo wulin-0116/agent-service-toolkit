@@ -1,0 +1,66 @@
+{"id": "s01", "split": "dev", "category": "single", "message": "cell-0003-2 现在是什么状态", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s02", "split": "test", "category": "single", "message": "有没有严重级别是 critical 的告警", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s03", "split": "dev", "category": "single", "message": "帮我看下 csr-01 最近的日志", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s04", "split": "test", "category": "single", "message": "这几条告警之间有关联吗，根因是哪个", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s05", "split": "dev", "category": "single", "message": "哪些小区现在退服了", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s06", "split": "test", "category": "single", "message": "ALM-1005 能不能通过复位小区恢复", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s07", "split": "dev", "category": "single", "message": "给传输组开个工单，说明一下链路闪断的情况", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s08", "split": "test", "category": "single", "message": "核心网侧的 upf-01 有没有异常", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "s09", "split": "dev", "category": "single", "message": "上海这周末会下雨吗", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s10", "split": "test", "category": "single", "message": "最近 6G 标准化有什么新进展", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s11", "split": "dev", "category": "single", "message": "华为最近发布了什么新的基站产品", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s12", "split": "test", "category": "single", "message": "日元兑人民币今天多少", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s13", "split": "dev", "category": "single", "message": "查一下国内 5G 基站总数最新是多少", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s14", "split": "test", "category": "single", "message": "今年诺贝尔物理学奖颁给了谁", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s15", "split": "dev", "category": "single", "message": "O-RAN 联盟最近发布了什么新规范", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s16", "split": "test", "category": "single", "message": "现在 iPhone 最新款卖多少钱", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "s17", "split": "dev", "category": "single", "message": "帮我写一封请假邮件，明天上午去医院", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "s18", "split": "test", "category": "single", "message": "解释一下什么是 MIMO", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "s19", "split": "dev", "category": "single", "message": "OFDM 和 OFDMA 有什么区别", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "s20", "split": "test", "category": "single", "message": "把“告警已恢复，请关注后续 KPI”翻译成英文", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "s21", "split": "dev", "category": "single", "message": "推荐几本学习 Python 的入门书", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "s22", "split": "test", "category": "single", "message": "早上好呀", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "s23", "split": "dev", "category": "single", "message": "用通俗的话解释一下香农公式", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "s24", "split": "test", "category": "single", "message": "把这句话改得正式一点：链路刚才抖了一下，现在好了", "history": [], "last_route": null, "accept": ["chatbot"]}
+{"id": "c01", "split": "dev", "category": "confuse", "message": "基站退服一般怎么排查", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "c02", "split": "test", "category": "confuse", "message": "我们这边有基站退服了，帮忙排查一下", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "c03", "split": "dev", "category": "confuse", "message": "链路闪断会对用户造成什么影响", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "c04", "split": "test", "category": "confuse", "message": "现在那条传输链路还在闪断吗", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "c05", "split": "dev", "category": "confuse", "message": "VSWR 告警一般是什么原因引起的", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "c06", "split": "test", "category": "confuse", "message": "最近有没有关于天线驻波比测量的新论文", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "c07", "split": "dev", "category": "confuse", "message": "NG 接口是干什么用的", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "c08", "split": "test", "category": "confuse", "message": "gnb 是什么的缩写", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "c09", "split": "dev", "category": "confuse", "message": "帮我上网搜一下 link flap 的常见处理方法", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "c10", "split": "test", "category": "confuse", "message": "我们的处置手册里对 LINK_FLAP 是怎么规定的", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "c11", "split": "dev", "category": "confuse", "message": "今天全国有没有大面积通信故障的报道", "history": [], "last_route": null, "accept": ["research"]}
+{"id": "c12", "split": "test", "category": "confuse", "message": "今天我们网络有没有大面积故障", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "c13", "split": "dev", "category": "confuse", "message": "6 个小区一共 1038 个用户，平均每个小区多少人", "history": [], "last_route": null, "accept": ["research", "chatbot"]}
+{"id": "c14", "split": "test", "category": "confuse", "message": "解释一下 RRC 建立成功率这个指标", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "c15", "split": "dev", "category": "confuse", "message": "cell-0012-2 的 RRC 成功率为什么这么低", "history": [], "last_route": null, "accept": ["netops"]}
+{"id": "c16", "split": "test", "category": "confuse", "message": "5G 和 4G 的基站有什么区别", "history": [], "last_route": null, "accept": ["chatbot", "research"]}
+{"id": "f01", "split": "dev", "category": "followup", "message": "那受影响的用户有多少", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["netops"]}
+{"id": "f02", "split": "test", "category": "followup", "message": "根因确定吗", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["netops"]}
+{"id": "f03", "split": "dev", "category": "followup", "message": "你建议先处理哪一个", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["netops"]}
+{"id": "f04", "split": "test", "category": "followup", "message": "能说得再具体一点吗", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["netops"]}
+{"id": "f05", "split": "dev", "category": "followup", "message": "那后天呢", "history": [["user", "深圳明天天气怎么样"], ["ai", "深圳明天多云，22 到 27 度，午后可能有阵雨。"]], "last_route": "research", "accept": ["research"]}
+{"id": "f06", "split": "test", "category": "followup", "message": "需要带伞吗", "history": [["user", "深圳明天天气怎么样"], ["ai", "深圳明天多云，22 到 27 度，午后可能有阵雨。"]], "last_route": "research", "accept": ["research", "chatbot"]}
+{"id": "f07", "split": "dev", "category": "followup", "message": "这个消息来源是哪里", "history": [["user", "深圳明天天气怎么样"], ["ai", "深圳明天多云，22 到 27 度，午后可能有阵雨。"]], "last_route": "research", "accept": ["research"]}
+{"id": "f08", "split": "test", "category": "followup", "message": "能举个例子吗", "history": [["user", "解释一下什么是波束赋形"], ["ai", "波束赋形是通过调整多根天线的相位和幅度，让信号能量集中到某个方向，从而提高覆盖和容量。"]], "last_route": "chatbot", "accept": ["chatbot"]}
+{"id": "f09", "split": "dev", "category": "followup", "message": "再说得简单一点", "history": [["user", "解释一下什么是波束赋形"], ["ai", "波束赋形是通过调整多根天线的相位和幅度，让信号能量集中到某个方向，从而提高覆盖和容量。"]], "last_route": "chatbot", "accept": ["chatbot"]}
+{"id": "f10", "split": "test", "category": "followup", "message": "它和 MIMO 是什么关系", "history": [["user", "解释一下什么是波束赋形"], ["ai", "波束赋形是通过调整多根天线的相位和幅度，让信号能量集中到某个方向，从而提高覆盖和容量。"]], "last_route": "chatbot", "accept": ["chatbot", "research"]}
+{"id": "w01", "split": "dev", "category": "switch", "message": "先不管告警了，帮我查一下明天杭州的天气", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["research"]}
+{"id": "w02", "split": "test", "category": "switch", "message": "顺便讲个笑话放松一下", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["chatbot"]}
+{"id": "w03", "split": "dev", "category": "switch", "message": "对了，最近有没有其他运营商也出过类似的断网事故", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["research"]}
+{"id": "w04", "split": "test", "category": "switch", "message": "解释一下 SCTP 是什么协议", "history": [["user", "现在有哪些告警"], ["ai", "当前 5 条告警：ALM-1001 link-agg01-csr01 闪断，导致 gnb-0003、gnb-0007 退服；另有 cell-0012-2 驻波比高、cell-0012-3 软件挂死。"]], "last_route": "netops", "accept": ["chatbot", "research"]}
+{"id": "w05", "split": "dev", "category": "switch", "message": "好的。另外现在网络有没有新的告警", "history": [["user", "深圳明天天气怎么样"], ["ai", "深圳明天多云，22 到 27 度，午后可能有阵雨。"]], "last_route": "research", "accept": ["netops"]}
+{"id": "w06", "split": "test", "category": "switch", "message": "谢谢，帮我写一句提醒同事带伞的话", "history": [["user", "深圳明天天气怎么样"], ["ai", "深圳明天多云，22 到 27 度，午后可能有阵雨。"]], "last_route": "research", "accept": ["chatbot"]}
+{"id": "w07", "split": "dev", "category": "switch", "message": "明白了。那 cell-0003-1 现在能用吗", "history": [["user", "解释一下什么是波束赋形"], ["ai", "波束赋形是通过调整多根天线的相位和幅度，让信号能量集中到某个方向，从而提高覆盖和容量。"]], "last_route": "chatbot", "accept": ["netops"]}
+{"id": "w08", "split": "test", "category": "switch", "message": "现在业界有哪些厂商在做大规模 MIMO 商用", "history": [["user", "解释一下什么是波束赋形"], ["ai", "波束赋形是通过调整多根天线的相位和幅度，让信号能量集中到某个方向，从而提高覆盖和容量。"]], "last_route": "chatbot", "accept": ["research"]}
+{"id": "v01", "split": "dev", "category": "vague", "message": "查一下", "history": [], "last_route": null, "accept": ["clarify"]}
+{"id": "v02", "split": "test", "category": "vague", "message": "怎么办", "history": [], "last_route": null, "accept": ["clarify"]}
+{"id": "v03", "split": "dev", "category": "vague", "message": "有问题吗", "history": [], "last_route": null, "accept": ["clarify"]}
+{"id": "v04", "split": "test", "category": "vague", "message": "帮我看看", "history": [], "last_route": null, "accept": ["clarify"]}
+{"id": "v05", "split": "dev", "category": "vague", "message": "最新的情况怎么样了", "history": [], "last_route": null, "accept": ["clarify"]}
+{"id": "v06", "split": "test", "category": "vague", "message": "处理一下吧", "history": [], "last_route": null, "accept": ["clarify"]}
+{"id": "v07", "split": "dev", "category": "vague", "message": "帮我订一张明天去北京的机票", "history": [], "last_route": null, "accept": ["chatbot", "clarify"]}
+{"id": "v08", "split": "test", "category": "vague", "message": "帮我把那台设备重启一下", "history": [], "last_route": null, "accept": ["clarify", "netops"]}
